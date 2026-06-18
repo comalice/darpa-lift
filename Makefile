@@ -1,6 +1,6 @@
 PYTHON := .venv/bin/python
 
-.PHONY: venv rollup requirements-rollup experiments architecture-0001 propulsion-0001 aero-0001 aero-0002 aero-0003 aero-0004 mission-0001 mission-0002 mission-0003 energy-0001 energy-0002
+.PHONY: venv rollup requirements-rollup experiments architecture-0001 architecture-0002 propulsion-0001 aero-0001 aero-0002 aero-0003 aero-0004 mission-0001 mission-0002 mission-0003 energy-0001 energy-0002
 
 .venv/bin/python:
 	python3 -m venv .venv
@@ -14,6 +14,9 @@ rollup: requirements-rollup
 
 architecture-0001: .venv/bin/python
 	$(PYTHON) experiments/architecture/0001_initial_screening/run.py
+
+architecture-0002: .venv/bin/python
+	$(PYTHON) experiments/architecture/0002_coarse_architecture_triage/run.py
 
 propulsion-0001: .venv/bin/python
 	$(PYTHON) experiments/propulsion/0001_bulk_lift_sizing/run.py
@@ -45,4 +48,4 @@ energy-0001: .venv/bin/python
 energy-0002: .venv/bin/python
 	$(PYTHON) experiments/energy/0002_powertrain_propulsor_matrix/run.py
 
-experiments: architecture-0001 propulsion-0001 aero-0001 aero-0002 aero-0003 aero-0004 mission-0001 mission-0002 mission-0003 energy-0001 energy-0002
+experiments: architecture-0001 architecture-0002 propulsion-0001 aero-0001 aero-0002 aero-0003 aero-0004 mission-0001 mission-0002 mission-0003 energy-0001 energy-0002
