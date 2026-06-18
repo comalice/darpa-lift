@@ -1,0 +1,38 @@
+{
+  "id": "MSN-0003",
+  "title": "Mission Profile Harness",
+  "status": "draft",
+  "class": "mission",
+  "model": "run.py",
+  "requirements": [
+    "DR-MASS-001",
+    "DR-MASS-003",
+    "DR-MASS-004",
+    "DR-MSN-001",
+    "DR-MSN-002",
+    "DR-MSN-003",
+    "DR-MSN-004",
+    "DR-MSN-006",
+    "DR-MSN-007",
+    "DR-MSN-008",
+    "DR-MSN-009",
+    "DR-MSN-010"
+  ],
+  "parameters": [
+    "PARAM-MASS-001",
+    "PARAM-PAY-001",
+    "PARAM-PAY-003",
+    "PARAM-MSN-002",
+    "PARAM-MSN-003",
+    "PARAM-MSN-004",
+    "PARAM-MSN-005",
+    "PARAM-MSN-009",
+    "PARAM-MSN-010",
+    "PARAM-MSN-011",
+    "PARAM-MSN-012"
+  ],
+  "outputs": [
+    "results.csv",
+    "report.md"
+  ]
+}
