@@ -1,0 +1,6 @@
+id,source_candidate,name,score_payload_to_weight,loaded_gross_weight_lb,aircraft_weight_lb,flow_system_mass_lb,non_flow_mass_budget_lb,mass_margin_lb,flow_power_kw,jet_velocity_m_s,mass_flow_kg_s,vertical_momentum_lift_lb,blown_circulation_lift_lb,total_powered_lift_lb,powered_lift_margin_lb,power_loading_lb_per_kw,risk_score,recommendation,notes
+PL-001,BWB-001,conservative_powered_flap,4.05,252.44,50.0,12.0,38.0,5.0,45.0,55.0,18.45,144.7,236.8,381.5,129.1,5.61,6,retain,Conservative power and lift coefficient.
+PL-002,BWB-004,large_area_powered_flap,4.05,252.44,50.0,13.0,37.0,5.0,42.0,50.0,20.83,152.8,225.1,377.9,125.5,6.01,6,retain,"Larger blown area, lower jet velocity."
+PL-003,BWB-005,optimistic_integrated_powered_lift,4.05,252.44,50.0,10.0,40.0,5.0,38.0,55.0,17.08,142.7,306.5,449.2,196.7,6.64,5,retain,Optimistic integrated flow system.
+PL-004,BWB-003,jet_dominant_powered_lift,4.05,252.44,50.0,16.0,34.0,5.0,60.0,70.0,14.20,161.9,180.5,342.5,90.0,4.21,7,defer,More direct momentum lift with smaller blown area.
+PL-005,BWB-002,high_blowing_high_risk,4.05,252.44,50.0,14.0,36.0,5.0,50.0,65.0,15.38,160.6,415.1,575.6,323.2,5.05,7,defer,Higher blowing energy and aggressive circulation lift.

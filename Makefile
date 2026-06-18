@@ -1,6 +1,6 @@
 PYTHON := .venv/bin/python
 
-.PHONY: venv rollup requirements-rollup experiments architecture-0001 propulsion-0001 aero-0001
+.PHONY: venv rollup requirements-rollup experiments architecture-0001 propulsion-0001 aero-0001 aero-0002 aero-0003
 
 .venv/bin/python:
 	python3 -m venv .venv
@@ -21,4 +21,10 @@ propulsion-0001: .venv/bin/python
 aero-0001: .venv/bin/python
 	$(PYTHON) experiments/aero/0001_wing_cruise_trade/run.py
 
-experiments: architecture-0001 propulsion-0001 aero-0001
+aero-0002: .venv/bin/python
+	$(PYTHON) experiments/aero/0002_blown_wing_special_case/run.py
+
+aero-0003: .venv/bin/python
+	$(PYTHON) experiments/aero/0003_powered_lift_low_order/run.py
+
+experiments: architecture-0001 propulsion-0001 aero-0001 aero-0002 aero-0003

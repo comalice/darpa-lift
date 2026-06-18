@@ -1,0 +1,6 @@
+"id","source_candidate","name","aircraft_weight_lb","flow_system_mass_lb","flow_power_kw","fan_efficiency","jet_velocity_m_s","flap_deflection_deg","turning_efficiency","blown_area_ft2","circulation_lift_coefficient","gate_complexity_risk","transition_risk","notes"
+"PL-001","BWB-001","conservative_powered_flap","50","12","45","0.62","55","65","0.70","34","0.18","high","high","Conservative power and lift coefficient."
+"PL-002","BWB-004","large_area_powered_flap","50","13","42","0.62","50","65","0.72","44","0.16","high","high","Larger blown area, lower jet velocity."
+"PL-003","BWB-005","optimistic_integrated_powered_lift","50","10","38","0.68","55","60","0.78","36","0.22","medium","high","Optimistic integrated flow system."
+"PL-004","BWB-003","jet_dominant_powered_lift","50","16","60","0.58","70","75","0.75","24","0.12","very_high","high","More direct momentum lift with smaller blown area."
+"PL-005","BWB-002","high_blowing_high_risk","50","14","50","0.65","65","70","0.76","32","0.24","high","very_high","Higher blowing energy and aggressive circulation lift."

@@ -1,0 +1,6 @@
+"id","name","aircraft_weight_lb","flow_system_mass_lb","planform_area_ft2","aspect_ratio","oswald_efficiency","cd0_forward","blown_effective_cl","effective_blowing_speed_kt","direct_jet_lift_fraction","jet_power_loading_lb_per_kw","loaded_forward_speed_kt","unloaded_forward_speed_kt","propulsive_efficiency_forward","gate_complexity_risk","transition_risk","notes"
+"BWB-001","conservative_blown_flap","50","12","42","4.5","0.62","0.110","3.0","35","0.35","5.0","45","50","0.62","high","high","Conservative blown CL with substantial directed jet support."
+"BWB-002","aggressive_blown_flap","50","14","38","5.0","0.65","0.100","4.5","32","0.25","5.5","48","55","0.64","high","very_high","Higher assumed blown lift coefficient, lower direct jet lift."
+"BWB-003","jet_lift_dominant","50","16","34","4.0","0.58","0.125","2.5","30","0.55","4.5","42","48","0.60","very_high","high","More direct lift, less reliance on blown wing."
+"BWB-004","large_area_low_speed","50","13","55","5.5","0.68","0.105","3.5","28","0.20","5.0","40","45","0.63","high","high","Larger BWB area to reduce required blown CL."
+"BWB-005","optimistic_integrated_flow","50","10","45","6.0","0.70","0.085","4.0","35","0.20","6.0","50","55","0.68","medium","high","Optimistic integrated flow path with lower mass and drag."
