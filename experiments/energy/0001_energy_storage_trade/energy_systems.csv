@@ -1,0 +1,7 @@
+"id","name","system_type","usable_primary_energy_wh_per_kg","fixed_mass_lb","specific_power_kw_per_kg","generator_power_fraction","generator_min_power_kw","buffer_minutes_at_peak_deficit","buffer_specific_energy_wh_per_kg","risk","notes"
+"SYS-001","battery_electric_current_pack","battery","220","1.5","2.5","0","0","0","220","medium","Conservative usable pack-level battery assumption from MSN-0002."
+"SYS-002","battery_electric_advanced_pack","battery","300","1.8","2.5","0","0","0","300","high","Aggressive near-term pack-level usable battery assumption."
+"SYS-003","battery_electric_very_high_energy_pack","battery","400","2.0","2.0","0","0","0","400","very_high","Speculative high-energy pack; power and qualification risk remain high."
+"SYS-004","series_hybrid_conservative","hybrid","1800","5.0","1.0","0.75","8.0","3.0","220","high","Conservative fuel-to-bus energy plus heavy generator assumption."
+"SYS-005","series_hybrid_aggressive","hybrid","2200","4.0","2.0","0.55","8.0","5.0","260","high","Aggressive lightweight generator plus battery buffer assumption."
+"SYS-006","fuel_cell_hybrid_conservative","hybrid","750","8.0","0.5","0.65","6.0","4.0","220","very_high","Fuel-cell/balance-of-plant placeholder; volume and integration not modeled."

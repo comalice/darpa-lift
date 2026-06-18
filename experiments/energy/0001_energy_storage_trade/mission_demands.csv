@@ -1,0 +1,5 @@
+"id","source_energy_candidate","name","branch_class","aircraft_weight_lb","mission_energy_kwh","total_required_energy_kwh","peak_power_kw","source_recommendation","notes"
+"DEM-001","ENG-003","lift_plus_cruise_medium_wing","lift_plus_cruise","50","2.319","2.783","19.8","reject","Winged cruise branch from MSN-0002; rejected under 220 Wh/kg battery-only assumption."
+"DEM-002","ENG-004","compound_10x34_medium_wing","compound","50","2.280","2.736","18.9","reject","Compound branch from MSN-0002; retained lift layout but battery mass too high."
+"DEM-003","ENG-005","lift_plus_cruise_high_efficiency_wing","lift_plus_cruise","50","2.248","2.698","19.8","reject","Higher-efficiency wing branch from MSN-0002."
+"DEM-004","ENG-007","tiltrotor_deferred","tiltrotor","52","2.157","2.588","19.4","defer","Tiltrotor branch from MSN-0002; energy is lower but transition and scoring risk remain."

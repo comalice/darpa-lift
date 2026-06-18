@@ -1,0 +1,6 @@
+"id","name","value","unit","kind","status"
+"PARAM-MASS-001","aircraft_weight_limit","55","lb","fixed","active"
+"PARAM-MASS-002","aircraft_competition_weight_objective","50","lb","decision","draft"
+"PARAM-PAY-002","stretch_payload_objective","200","lb","decision","draft"
+"PARAM-MSN-004","mission_time_limit","30","min","fixed","active"
+"PARAM-MSN-005","mission_time_objective","25","min","decision","draft"
