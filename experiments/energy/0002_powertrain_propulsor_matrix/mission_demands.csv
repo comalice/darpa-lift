@@ -1,0 +1,8 @@
+"id","source_energy_candidate","name","branch_class","aircraft_weight_lb","mission_energy_kwh","total_required_energy_kwh","peak_power_kw","source_recommendation","notes"
+"DEM-001","ENG-001","pure_multirotor_12x34","pure_multirotor","50","3.707","4.448","16.8","reject","High cruise energy multirotor baseline from MSN-0002."
+"DEM-002","ENG-002","pure_multirotor_16x30","pure_multirotor","50","3.605","4.327","16.5","reject","Distributed multirotor from MSN-0002."
+"DEM-003","ENG-003","lift_plus_cruise_medium_wing","lift_plus_cruise","50","2.319","2.783","19.8","reject","Winged cruise branch from MSN-0002."
+"DEM-004","ENG-004","compound_10x34_medium_wing","compound","50","2.280","2.736","18.9","reject","Compound branch from MSN-0002."
+"DEM-005","ENG-005","lift_plus_cruise_high_efficiency_wing","lift_plus_cruise","50","2.248","2.698","19.8","reject","High-efficiency wing branch from MSN-0002."
+"DEM-006","ENG-006","bwb_powered_lift_optimistic","bwb_powered_lift","50","4.077","4.893","38.0","reject","Optional BWB powered-lift branch from MSN-0002."
+"DEM-007","ENG-007","tiltrotor_deferred","tiltrotor","52","2.157","2.588","19.4","defer","Tiltrotor branch from MSN-0002."
