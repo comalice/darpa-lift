@@ -1,0 +1,6 @@
+"id","architecture_ref","name","aircraft_weight_with_wing_lb","wing_mass_lb","wing_area_ft2","aspect_ratio","oswald_efficiency","cd0","loaded_cruise_speed_kt","unloaded_cruise_speed_kt","propulsive_efficiency","baseline_loaded_cruise_power_kw","baseline_unloaded_cruise_power_kw","notes"
+"AERO-001","ARCH-002","small_wing_fast","50","5","18","8","0.75","0.090","50","55","0.68","18","3","Small wing, higher cruise speed, moderate mass penalty."
+"AERO-002","ARCH-002","medium_wing_balanced","50","8","28","9","0.78","0.080","45","50","0.70","18","3","Balanced lift-plus-cruise candidate."
+"AERO-003","ARCH-006","compound_large_wing","50","11","36","10","0.80","0.085","40","45","0.70","18","3","Larger wing for lower loaded cruise power but higher mass pressure."
+"AERO-004","ARCH-006","minimal_lifting_body","50","4","14","5","0.65","0.120","45","50","0.65","18","3","Low aspect ratio lifting body / stub wing concept."
+"AERO-005","ARCH-002","high_efficiency_wing","50","10","32","12","0.82","0.065","45","50","0.72","18","3","Optimistic aerodynamic candidate with structural mass pressure."

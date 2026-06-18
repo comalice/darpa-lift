@@ -1,0 +1,31 @@
+{
+  "id": "PROP-0001",
+  "title": "Bulk Lift Sizing",
+  "status": "draft",
+  "class": "propulsion",
+  "model": "run.py",
+  "requirements": [
+    "DR-MASS-001",
+    "DR-MASS-006",
+    "DR-MASS-007",
+    "DR-MSN-007",
+    "DR-MSN-008",
+    "DR-MSN-023",
+    "DR-SAFE-006",
+    "DR-VER-010"
+  ],
+  "parameters": [
+    "PARAM-MASS-001",
+    "PARAM-MASS-002",
+    "PARAM-PAY-001",
+    "PARAM-PAY-002",
+    "PARAM-TRK-009",
+    "PARAM-MSN-006",
+    "PARAM-MSN-009",
+    "PARAM-MSN-010"
+  ],
+  "outputs": [
+    "results.csv",
+    "report.md"
+  ]
+}

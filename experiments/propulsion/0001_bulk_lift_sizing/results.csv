@@ -1,0 +1,9 @@
+id,architecture_ref,name,rotor_count,rotor_diameter_in,loaded_gross_weight_lb,required_total_thrust_lb,per_rotor_thrust_lb,total_disk_area_ft2,disk_loading_lb_ft2,hover_power_kw,climb_power_kw,climb_power_hp,unloaded_hover_power_kw,recommendation,notes
+PROP-001,ARCH-001,pure_multirotor_8x40in,8,40.0,252.44,328.17,41.02,69.81,3.62,14.52,17.37,23.30,1.37,defer,Moderate rotor count with large props.
+PROP-002,ARCH-001,pure_multirotor_12x34in,12,34.0,252.44,328.17,27.35,75.66,3.34,13.95,16.80,22.53,1.32,retain,"Higher rotor count, smaller diameter."
+PROP-003,ARCH-001,pure_multirotor_16x30in,16,30.0,252.44,328.17,20.51,78.54,3.21,13.69,16.54,22.19,1.30,retain,"Distributed lift, smaller per-rotor load."
+PROP-004,ARCH-002,lift_plus_cruise_8x36in,8,36.0,252.44,315.55,39.44,56.55,4.46,16.92,19.77,26.51,1.60,defer,Lift system shares mass with winged cruise architecture.
+PROP-005,ARCH-006,compound_10x34in,10,34.0,252.44,315.55,31.55,63.05,4.00,16.02,18.87,25.31,1.52,retain,Compound rotor-wing middle ground.
+PROP-006,ARCH-003,tiltrotor_8x38in,8,38.0,252.44,315.55,39.44,63.01,4.01,16.56,19.41,26.03,1.57,defer,Tilt mechanism likely reduces effective hover efficiency.
+PROP-007,ARCH-001,pure_multirotor_8x48in,8,48.0,252.44,328.17,41.02,100.53,2.51,11.57,14.42,19.34,1.10,defer,Very large rotors to reduce disk loading.
+PROP-008,ARCH-001,pure_multirotor_6x52in,6,52.0,252.44,328.17,54.70,88.49,2.85,12.33,15.18,20.36,1.17,defer,Lower rotor count with very large rotors; higher per-rotor thrust.

@@ -1,0 +1,6 @@
+id,architecture_ref,name,wing_area_ft2,wing_mass_lb,aircraft_weight_with_wing_lb,non_wing_aircraft_mass_lb,score_after_wing,loaded_wing_loading_lb_ft2,unloaded_wing_loading_lb_ft2,loaded_cl,unloaded_cl,loaded_cd,unloaded_cd,loaded_cruise_power_kw,unloaded_cruise_power_kw,wing_cruise_energy_kwh,baseline_cruise_energy_kwh,net_energy_saved_kwh,recommendation,notes
+AERO-001,ARCH-002,small_wing_fast,18.0,5.0,50.0,45.0,4.05,14.02,2.91,1.66,0.28,0.236,0.094,6.04,3.22,0.54,1.49,0.95,defer,"Small wing, higher cruise speed, moderate mass penalty."
+AERO-002,ARCH-002,medium_wing_balanced,28.0,8.0,50.0,42.0,4.05,9.02,1.87,1.32,0.22,0.158,0.082,4.47,3.18,0.46,1.66,1.20,retain,Balanced lift-plus-cruise candidate.
+AERO-003,ARCH-006,compound_large_wing,36.0,11.0,50.0,39.0,4.05,7.01,1.46,1.29,0.21,0.152,0.087,3.87,3.15,0.46,1.87,1.41,defer,Larger wing for lower loaded cruise power but higher mass pressure.
+AERO-004,ARCH-006,minimal_lifting_body,14.0,4.0,50.0,46.0,4.05,18.03,3.75,2.63,0.44,0.798,0.139,12.13,2.90,1.14,1.66,0.52,defer,Low aspect ratio lifting body / stub wing concept.
+AERO-005,ARCH-002,high_efficiency_wing,32.0,10.0,50.0,40.0,4.05,7.89,1.64,1.15,0.19,0.108,0.066,3.38,2.85,0.36,1.66,1.30,retain,Optimistic aerodynamic candidate with structural mass pressure.
