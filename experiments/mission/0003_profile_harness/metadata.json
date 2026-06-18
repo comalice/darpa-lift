@@ -32,6 +32,9 @@
     "PARAM-MSN-012"
   ],
   "outputs": [
+    "powertrain_catalog.csv",
+    "sweep_results.csv",
+    "sweep_summary.csv",
     "results.csv",
     "report.md"
   ]

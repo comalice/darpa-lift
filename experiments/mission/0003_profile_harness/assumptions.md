@@ -22,8 +22,17 @@ Phase time allocations, cruise speeds, and phase powers are candidate inputs bec
 
 - Segment energy is `power_kw * time_min / 60`.
 - Total required energy is mission energy plus a candidate reserve fraction.
-- Energy carrier mass uses a candidate usable/effective specific energy value.
-- Total powertrain mass is energy carrier mass plus candidate fixed/installed powertrain mass.
+- Energy carrier mass uses the referenced catalog model's usable/effective specific energy.
+- Source mass is sized from peak mission segment power and catalog useful specific power.
+- Distribution and thermal/duct masses are fixed-plus-peak-power terms from the catalog model.
+
+## Sweep Model
+
+- Sweep axes are payload, aircraft weight, reserve fraction, and cruise-speed scale.
+- Loaded powered-lift segment powers scale linearly with loaded gross weight.
+- Unloaded powered-lift segment powers scale linearly with unloaded gross weight.
+- Cruise powers scale with gross weight^0.6 and cruise speed^3.
+- Phase times, ascent/descent distances, and payload-deposit time remain fixed in the sweep except cruise time, which follows cruise speed.
 
 ## Known Limitations
 
@@ -31,6 +40,7 @@ Phase time allocations, cruise speeds, and phase powers are candidate inputs bec
 - No turn geometry or geofence path model.
 - No transition dynamics.
 - No payload-release mechanics or ground-contact interlock model.
-- No internal component catalog mass model; fixed/installed powertrain mass is provided by each candidate row or a source experiment.
+- Catalog rows are still coarse and should be replaced by vendor/component evidence as it becomes available.
+- Sweep power scaling is a proxy for propulsion and drag model changes, not a substitute for branch-specific aerodynamics.
 
 Use this harness as a common mission gate before deeper subsystem-specific experiments.

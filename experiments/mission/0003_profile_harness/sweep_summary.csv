@@ -1,0 +1,5 @@
+base_case_id,case_name,sweep_points,retain_count,defer_count,reject_count,max_payload_retained_lb,max_payload_non_rejected_lb,best_200lb_recommendation,best_200lb_non_powertrain_budget_lb,best_200lb_aircraft_weight_lb,best_200lb_reserve_fraction,best_200lb_cruise_speed_scale,best_budget_payload_lb,best_budget_non_powertrain_budget_lb
+HAR-001,compound_direct_shaft_reference,135,27,108,0,220,220,retain,28.75,50,0.10,0.90,110,38.36
+HAR-002,lift_plus_cruise_advanced_battery,135,0,78,57,0,220,defer,24.74,54,0.10,0.90,110,32.99
+HAR-003,tiltrotor_deferred_reference,135,0,76,59,0,220,defer,24.21,54,0.10,0.90,110,32.14
+HAR-004,bwb_coanda_jet_optimistic,135,4,111,20,220,220,defer,27.58,54,0.10,0.90,110,34.71

@@ -18,8 +18,12 @@ make mission-0003
 - `params_snapshot.csv`: copied mission/scoring parameters from `docs/design_parameters.csv`.
 - `assumptions.md`: modeling assumptions and limitations.
 - `cases.csv`: pluggable mission cases.
+- `powertrain_catalog.csv`: catalog-style mass models used by the harness.
+- `sweep_config.csv`: payload, aircraft-weight, reserve, and speed-scale sweep points.
 - `run.py`: harness runner using `experiments.common.mission_profile`.
 - `results.csv`: generated mission timing, energy, and qualification results.
+- `sweep_results.csv`: generated full sweep results.
+- `sweep_summary.csv`: generated per-case sweep envelope summary.
 - `report.md`: generated experiment report.
 - `decision.md`: human-maintained decision record.
 
