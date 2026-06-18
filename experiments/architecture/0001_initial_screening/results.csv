@@ -1,0 +1,7 @@
+id,name,score_payload_to_weight,loaded_gross_weight_lb,unloaded_gross_weight_lb,total_time_min,time_margin_min,mass_margin_lb,qualifies_mass,qualifies_payload,qualifies_time,qualifies_vtol,payload_deposit_risk,tracker_retention_risk,risk_score,recommendation,notes
+ARCH-001,pure_multirotor,4.05,252.44,52.44,20.60,9.40,5.00,true,true,true,true,medium,high,13,retain,Simple operational concept but likely high cruise energy.
+ARCH-002,lift_plus_cruise,4.05,252.44,52.44,18.53,11.47,5.00,true,true,true,true,medium,high,16,defer,Wing may reduce cruise energy but adds mass and integration complexity.
+ARCH-003,tiltrotor_or_tiltwing,3.89,254.44,54.44,16.36,13.64,3.00,true,true,true,true,medium,medium,17,defer,Potentially efficient but mechanically and controls intensive.
+ARCH-004,tailsitter,4.22,250.44,50.44,16.36,13.64,7.00,true,true,true,true,high,medium,18,reject,Payload deposit and landing precision are major risks.
+ARCH-005,multi_aircraft_system,3.75,256.44,56.44,22.71,7.29,1.00,true,true,true,true,high,medium,21,reject,Allowed by rules but coordination and final-mile requirements are risky.
+ARCH-006,compound_rotor_wing,4.05,252.44,52.44,18.33,11.67,5.00,true,true,true,true,medium,high,16,defer,Middle ground between multirotor simplicity and winged efficiency.

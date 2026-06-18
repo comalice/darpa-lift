@@ -1,0 +1,38 @@
+{
+  "id": "ARCH-0001",
+  "title": "Initial Architecture Screening",
+  "status": "draft",
+  "class": "architecture",
+  "model": "run.py",
+  "requirements": [
+    "DR-MASS-001",
+    "DR-MASS-003",
+    "DR-MASS-004",
+    "DR-MSN-001",
+    "DR-MSN-002",
+    "DR-MSN-003",
+    "DR-PAY-021",
+    "DR-TRK-001",
+    "DR-SAFE-002",
+    "DR-OPS-001"
+  ],
+  "parameters": [
+    "PARAM-MASS-001",
+    "PARAM-MASS-002",
+    "PARAM-PAY-001",
+    "PARAM-PAY-002",
+    "PARAM-PAY-003",
+    "PARAM-MSN-001",
+    "PARAM-MSN-002",
+    "PARAM-MSN-003",
+    "PARAM-MSN-004",
+    "PARAM-MSN-005",
+    "PARAM-TRK-001",
+    "PARAM-TRK-005",
+    "PARAM-TRK-009"
+  ],
+  "outputs": [
+    "results.csv",
+    "report.md"
+  ]
+}
