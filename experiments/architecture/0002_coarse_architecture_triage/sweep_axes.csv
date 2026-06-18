@@ -1,0 +1,5 @@
+"axis","values"
+"payload_lb","110;150;175;200;220"
+"aircraft_weight_lb","45;50;54"
+"reserve_fraction","0.10;0.20;0.30"
+"cruise_speed_scale","0.90;1.00;1.10"

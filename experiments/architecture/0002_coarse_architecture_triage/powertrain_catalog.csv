@@ -1,0 +1,5 @@
+"id","name","carrier","usable_specific_energy_wh_per_kg","source_specific_power_kw_per_kg","fixed_source_mass_lb","fixed_distribution_mass_lb","distribution_mass_lb_per_kw","thermal_or_duct_mass_lb_per_kw","notes"
+"CAT-001","gasoline_direct_shaft_reference","gasoline","2508","3.0","3.0","1.5","0.04","0.00","Direct-shaft gasoline model derived from ENERGY-0002 PWR-006/PROP-003 terms."
+"CAT-002","advanced_battery_distributed_motor","battery","300","8.0","1.8","2.0","0.08","0.00","Aggressive battery with distributed motor/rotor mass terms from ENERGY-0002 PROP-001."
+"CAT-003","advanced_battery_tiltrotor","battery","300","8.0","2.5","3.0","0.10","0.00","Aggressive battery with added tilt mechanism/distribution allowance."
+"CAT-004","jet_a_coanda_optimistic","Jet-A","1666","7.0","5.0","0.0","0.00","0.00","Optimistic Jet-A BWB/Coanda useful source model matching AERO-0004 COA-006; heat/plenum excluded."

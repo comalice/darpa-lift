@@ -1,0 +1,37 @@
+{
+  "id": "ARCH-0002",
+  "title": "Coarse Architecture Triage",
+  "status": "draft",
+  "class": "architecture",
+  "model": "run.py",
+  "requirements": [
+    "DR-MASS-001",
+    "DR-MASS-003",
+    "DR-MASS-004",
+    "DR-MSN-001",
+    "DR-MSN-002",
+    "DR-MSN-003",
+    "DR-PAY-021",
+    "DR-TRK-001"
+  ],
+  "parameters": [
+    "PARAM-MASS-001",
+    "PARAM-PAY-001",
+    "PARAM-PAY-003",
+    "PARAM-MSN-002",
+    "PARAM-MSN-003",
+    "PARAM-MSN-004",
+    "PARAM-MSN-005",
+    "PARAM-MSN-009",
+    "PARAM-MSN-010",
+    "PARAM-MSN-011",
+    "PARAM-MSN-012"
+  ],
+  "outputs": [
+    "baseline_results.csv",
+    "sweep_results.csv",
+    "sweep_summary.csv",
+    "triage_decisions.csv",
+    "report.md"
+  ]
+}
