@@ -1,0 +1,44 @@
+{
+  "id": "MSN-0001",
+  "title": "Segment Time Budget",
+  "status": "draft",
+  "class": "mission",
+  "model": "run.py",
+  "requirements": [
+    "DR-MASS-001",
+    "DR-MASS-003",
+    "DR-MASS-004",
+    "DR-MSN-001",
+    "DR-MSN-002",
+    "DR-MSN-003",
+    "DR-MSN-004",
+    "DR-MSN-007",
+    "DR-MSN-008",
+    "DR-MSN-009",
+    "DR-MSN-010",
+    "DR-MSN-014",
+    "DR-PAY-017",
+    "DR-PAY-025",
+    "DR-TRK-001"
+  ],
+  "parameters": [
+    "PARAM-MASS-001",
+    "PARAM-MASS-002",
+    "PARAM-PAY-001",
+    "PARAM-PAY-002",
+    "PARAM-PAY-003",
+    "PARAM-MSN-002",
+    "PARAM-MSN-003",
+    "PARAM-MSN-004",
+    "PARAM-MSN-005",
+    "PARAM-MSN-009",
+    "PARAM-MSN-010",
+    "PARAM-MSN-011",
+    "PARAM-MSN-012",
+    "PARAM-TRK-009"
+  ],
+  "outputs": [
+    "results.csv",
+    "report.md"
+  ]
+}
