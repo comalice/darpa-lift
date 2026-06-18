@@ -1,6 +1,6 @@
 PYTHON := .venv/bin/python
 
-.PHONY: venv rollup requirements-rollup experiments architecture-0001 propulsion-0001 aero-0001 aero-0002 aero-0003 mission-0001
+.PHONY: venv rollup requirements-rollup experiments architecture-0001 propulsion-0001 aero-0001 aero-0002 aero-0003 mission-0001 mission-0002
 
 .venv/bin/python:
 	python3 -m venv .venv
@@ -30,4 +30,7 @@ aero-0003: .venv/bin/python
 mission-0001: .venv/bin/python
 	$(PYTHON) experiments/mission/0001_segment_time_budget/run.py
 
-experiments: architecture-0001 propulsion-0001 aero-0001 aero-0002 aero-0003 mission-0001
+mission-0002: .venv/bin/python
+	$(PYTHON) experiments/mission/0002_segment_energy_budget/run.py
+
+experiments: architecture-0001 propulsion-0001 aero-0001 aero-0002 aero-0003 mission-0001 mission-0002

@@ -1,0 +1,30 @@
+{
+  "id": "MSN-0002",
+  "title": "Segment Energy Budget",
+  "status": "draft",
+  "class": "mission",
+  "model": "run.py",
+  "requirements": [
+    "DR-MASS-001",
+    "DR-MASS-014",
+    "DR-MASS-015",
+    "DR-MSN-001",
+    "DR-MSN-005",
+    "DR-MSN-023",
+    "DR-MSN-024",
+    "DR-VER-020",
+    "DR-VER-021"
+  ],
+  "parameters": [
+    "PARAM-MASS-001",
+    "PARAM-MASS-002",
+    "PARAM-PAY-002",
+    "PARAM-TRK-009",
+    "PARAM-MSN-004",
+    "PARAM-MSN-005"
+  ],
+  "outputs": [
+    "results.csv",
+    "report.md"
+  ]
+}
