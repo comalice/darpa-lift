@@ -1,0 +1,27 @@
+{
+  "id": "AERO-0004",
+  "title": "BWB Coanda Capability Envelope",
+  "status": "draft",
+  "class": "aero",
+  "model": "run.py",
+  "requirements": [
+    "DR-MASS-001",
+    "DR-MASS-004",
+    "DR-MSN-007",
+    "DR-MSN-008",
+    "DR-SAFE-006",
+    "DR-VER-025"
+  ],
+  "parameters": [
+    "PARAM-MASS-001",
+    "PARAM-MASS-002",
+    "PARAM-PAY-002",
+    "PARAM-TRK-009",
+    "PARAM-MSN-004",
+    "PARAM-MSN-005"
+  ],
+  "outputs": [
+    "results.csv",
+    "report.md"
+  ]
+}
