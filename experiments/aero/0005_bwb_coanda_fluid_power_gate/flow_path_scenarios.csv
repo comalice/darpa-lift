@@ -1,0 +1,7 @@
+"id","name","slot_velocity_mps","slot_span_ft","slot_discharge_coeff","duct_loss_coefficient","delivery_efficiency","duct_length_ft","duct_wetted_perimeter_ft","duct_areal_density_lb_ft2","plenum_area_ft2","plenum_areal_density_lb_ft2","pressure_mass_factor","slot_structure_mass_lb","thermal_mass_lb_per_kw_waste","notes"
+"FPS-001","low_loss_low_velocity","120","10","0.92","0.30","0.90","8","1.4","0.12","6","0.16","0.20","0.8","0.020","Best-case lightweight ducting and clean manifold."
+"FPS-002","low_loss_mid_velocity","180","10","0.92","0.30","0.90","8","1.4","0.12","6","0.16","0.20","0.8","0.020","Best-case losses with smaller slot area."
+"FPS-003","nominal_mid_velocity","180","10","0.85","1.20","0.82","9","1.8","0.18","7","0.24","0.35","1.2","0.035","Moderate discharge loss, bends, manifold, and thermal allowance."
+"FPS-004","nominal_high_velocity","240","10","0.85","1.20","0.82","9","1.8","0.18","7","0.24","0.35","1.2","0.035","Nominal losses with higher slot speed and pressure."
+"FPS-005","high_loss_mid_velocity","180","10","0.78","2.50","0.72","10","2.2","0.24","8","0.32","0.50","1.8","0.050","Poor manifold and installation loss stress case."
+"FPS-006","high_loss_high_velocity","240","10","0.78","2.50","0.72","10","2.2","0.24","8","0.32","0.50","1.8","0.050","High pressure and high loss stress case."

@@ -1,0 +1,92 @@
+{
+  "case_id": "blended_baseline",
+  "branch": "blended",
+  "description": "Dummy compound/blended VTOL baseline using 10 x 34 in propulsors and a medium wing.",
+  "units": {
+    "length": "ft",
+    "mass": "lb",
+    "power": "kW",
+    "speed": "kt"
+  },
+  "source_parameter_ids": [
+    "PARAM-MASS-002",
+    "PARAM-MASS-003",
+    "PARAM-MSN-001"
+  ],
+  "source_experiment_ids": [
+    "ARCH-0002",
+    "PROP-0001",
+    "AERO-0001",
+    "MSN-0003"
+  ],
+  "mass": {
+    "aircraft_weight_target_lb": 50.0,
+    "aircraft_weight_hard_limit_lb": 55.0,
+    "cg_envelope_x_ft": [
+      -0.6,
+      1.8
+    ],
+    "components": [
+      {"name": "structure", "mass_lb": 11.0, "x_ft": 0.7},
+      {"name": "source", "mass_lb": 10.0, "x_ft": 0.1},
+      {"name": "drivetrain", "mass_lb": 5.0, "x_ft": 0.3},
+      {"name": "wing", "mass_lb": 5.0, "x_ft": 1.0},
+      {"name": "avionics", "mass_lb": 2.0, "x_ft": 0.4},
+      {"name": "landing_gear", "mass_lb": 2.0, "x_ft": 0.8},
+      {"name": "payload_interface", "mass_lb": 3.0, "x_ft": 0.0}
+    ],
+    "fuel": {"name": "fuel", "mass_lb": 2.5, "x_ft": -0.2},
+    "tracker": {"name": "tracker", "mass_lb": 1.0, "x_ft": 0.4},
+    "payload": {"name": "payload", "mass_lb": 200.0, "x_ft": 0.0}
+  },
+  "geometry": {
+    "payload_attachment_x_ft": 0.0,
+    "body_length_ft": 8.0
+  },
+  "propulsion": {
+    "propulsor_count": 10,
+    "propulsor_diameter_in": 34.0,
+    "static_thrust_per_prop_lbf": 29.0,
+    "hover_efficiency": 0.72,
+    "source_mass_allowance_lb": 10.0,
+    "drivetrain_mass_allowance_lb": 5.0,
+    "speed_torque_placeholder": "direct shaft reduction TBD"
+  },
+  "aero": {
+    "cd0": 0.055,
+    "payload_drag_cd": 0.025,
+    "oswald_efficiency": 0.72,
+    "propulsive_efficiency": 0.68,
+    "max_cruise_cl": 1.25
+  },
+  "mechanical": {
+    "min_thrust_margin_fraction": 0.08,
+    "max_disk_loading_lb_ft2": 5.5,
+    "min_structure_corridor_width_ft": 0.45
+  },
+  "mission": {
+    "mission_time_limit_min": 30.0,
+    "mission_time_objective_min": 25.0,
+    "reserve_fraction": 0.2,
+    "fuel_energy_kwh_per_lb": 5.0,
+    "loaded_cruise_speed_kt": 50.0,
+    "unloaded_cruise_speed_kt": 55.0,
+    "segments": [
+      {"id": "S01", "name": "Loaded VTOL takeoff", "kind": "vtol", "state": "loaded", "time_min": 0.6, "distance_nmi": 0.0, "power_factor": 1.0, "min_lift_margin_fraction": 0.08},
+      {"id": "S02", "name": "Loaded climb to 250 ft within 0.5 nmi", "kind": "climb", "state": "loaded", "time_min": 1.5, "distance_nmi": 0.45, "power_factor": 1.12, "min_lift_margin_fraction": 0.05},
+      {"id": "S03", "name": "Loaded 4 nmi cruise", "kind": "cruise", "state": "loaded", "distance_nmi": 4.0, "power_factor": 1.0, "min_lift_margin_fraction": -0.2},
+      {"id": "S04", "name": "Loaded descent after announcement", "kind": "descent", "state": "loaded", "time_min": 1.2, "distance_nmi": 0.35, "power_factor": 0.65, "min_lift_margin_fraction": 0.0},
+      {"id": "S05", "name": "Payload ground contact and release", "kind": "deposit", "state": "loaded", "time_min": 0.8, "distance_nmi": 0.0, "power_factor": 0.9, "min_lift_margin_fraction": 0.0},
+      {"id": "S06", "name": "Unloaded VTOL takeoff with tracker", "kind": "vtol", "state": "unloaded", "time_min": 0.4, "distance_nmi": 0.0, "power_factor": 0.8, "min_lift_margin_fraction": 0.08},
+      {"id": "S07", "name": "Unloaded climb to 250 ft within 0.2 nmi", "kind": "climb", "state": "unloaded", "time_min": 0.8, "distance_nmi": 0.18, "power_factor": 0.9, "min_lift_margin_fraction": 0.05},
+      {"id": "S08", "name": "Unloaded 1 nmi cruise", "kind": "cruise", "state": "unloaded", "distance_nmi": 1.0, "power_factor": 1.0, "min_lift_margin_fraction": -0.2},
+      {"id": "S09", "name": "Unloaded descent", "kind": "descent", "state": "unloaded", "time_min": 0.6, "distance_nmi": 0.15, "power_factor": 0.55, "min_lift_margin_fraction": 0.0},
+      {"id": "S10", "name": "Final vertical landing and power cut", "kind": "landing", "state": "unloaded", "time_min": 0.4, "distance_nmi": 0.0, "power_factor": 0.65, "min_lift_margin_fraction": 0.0}
+    ]
+  },
+  "sweep": {
+    "wing_area_ft2": [30.0, 34.0],
+    "span_ft": [16.0, 18.0],
+    "wing_x_ft": [0.5, 0.8]
+  }
+}

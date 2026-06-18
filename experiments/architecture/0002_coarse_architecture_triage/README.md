@@ -9,6 +9,7 @@ It is intentionally coarse. The purpose is to eliminate branches that do not fit
 - `cases.csv`: open architecture/powertrain cases from the common mission harness.
 - `powertrain_catalog.csv`: catalog-backed energy carrier, source, distribution, and duct/thermal mass terms.
 - `sweep_axes.csv`: payload, aircraft weight, reserve fraction, and cruise-speed sweep axes.
+- `evidence_gates.csv`: downstream evidence gates from targeted subsystem experiments.
 - `params_snapshot.csv`: mission timing, distance, mass, payload, and scoring gates.
 
 ## Outputs

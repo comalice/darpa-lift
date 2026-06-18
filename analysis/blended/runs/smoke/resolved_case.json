@@ -1,0 +1,229 @@
+{
+  "aero": {
+    "cd0": 0.055,
+    "max_cruise_cl": 1.25,
+    "oswald_efficiency": 0.72,
+    "payload_drag_cd": 0.025,
+    "propulsive_efficiency": 0.68
+  },
+  "branch": "blended",
+  "case_id": "blended_baseline",
+  "description": "Dummy compound/blended VTOL baseline using 10 x 34 in propulsors and a medium wing.",
+  "geometry": {
+    "body_length_ft": 8.0,
+    "payload_attachment_x_ft": 0.0
+  },
+  "mass": {
+    "aircraft_weight_hard_limit_lb": 55.0,
+    "aircraft_weight_target_lb": 50.0,
+    "cg_envelope_x_ft": [
+      -0.6,
+      1.8
+    ],
+    "components": [
+      {
+        "mass_lb": 11.0,
+        "name": "structure",
+        "x_ft": 0.7
+      },
+      {
+        "mass_lb": 10.0,
+        "name": "source",
+        "x_ft": 0.1
+      },
+      {
+        "mass_lb": 5.0,
+        "name": "drivetrain",
+        "x_ft": 0.3
+      },
+      {
+        "mass_lb": 5.0,
+        "name": "wing",
+        "x_ft": 1.0
+      },
+      {
+        "mass_lb": 2.0,
+        "name": "avionics",
+        "x_ft": 0.4
+      },
+      {
+        "mass_lb": 2.0,
+        "name": "landing_gear",
+        "x_ft": 0.8
+      },
+      {
+        "mass_lb": 3.0,
+        "name": "payload_interface",
+        "x_ft": 0.0
+      }
+    ],
+    "fuel": {
+      "mass_lb": 2.5,
+      "name": "fuel",
+      "x_ft": -0.2
+    },
+    "payload": {
+      "mass_lb": 200.0,
+      "name": "payload",
+      "x_ft": 0.0
+    },
+    "tracker": {
+      "mass_lb": 1.0,
+      "name": "tracker",
+      "x_ft": 0.4
+    }
+  },
+  "mechanical": {
+    "max_disk_loading_lb_ft2": 5.5,
+    "min_structure_corridor_width_ft": 0.45,
+    "min_thrust_margin_fraction": 0.08
+  },
+  "mission": {
+    "fuel_energy_kwh_per_lb": 5.0,
+    "loaded_cruise_speed_kt": 50.0,
+    "mission_time_limit_min": 30.0,
+    "mission_time_objective_min": 25.0,
+    "reserve_fraction": 0.2,
+    "segments": [
+      {
+        "distance_nmi": 0.0,
+        "id": "S01",
+        "kind": "vtol",
+        "min_lift_margin_fraction": 0.08,
+        "name": "Loaded VTOL takeoff",
+        "power_factor": 1.0,
+        "state": "loaded",
+        "time_min": 0.6
+      },
+      {
+        "distance_nmi": 0.45,
+        "id": "S02",
+        "kind": "climb",
+        "min_lift_margin_fraction": 0.05,
+        "name": "Loaded climb to 250 ft within 0.5 nmi",
+        "power_factor": 1.12,
+        "state": "loaded",
+        "time_min": 1.5
+      },
+      {
+        "distance_nmi": 4.0,
+        "id": "S03",
+        "kind": "cruise",
+        "min_lift_margin_fraction": -0.2,
+        "name": "Loaded 4 nmi cruise",
+        "power_factor": 1.0,
+        "state": "loaded"
+      },
+      {
+        "distance_nmi": 0.35,
+        "id": "S04",
+        "kind": "descent",
+        "min_lift_margin_fraction": 0.0,
+        "name": "Loaded descent after announcement",
+        "power_factor": 0.65,
+        "state": "loaded",
+        "time_min": 1.2
+      },
+      {
+        "distance_nmi": 0.0,
+        "id": "S05",
+        "kind": "deposit",
+        "min_lift_margin_fraction": 0.0,
+        "name": "Payload ground contact and release",
+        "power_factor": 0.9,
+        "state": "loaded",
+        "time_min": 0.8
+      },
+      {
+        "distance_nmi": 0.0,
+        "id": "S06",
+        "kind": "vtol",
+        "min_lift_margin_fraction": 0.08,
+        "name": "Unloaded VTOL takeoff with tracker",
+        "power_factor": 0.8,
+        "state": "unloaded",
+        "time_min": 0.4
+      },
+      {
+        "distance_nmi": 0.18,
+        "id": "S07",
+        "kind": "climb",
+        "min_lift_margin_fraction": 0.05,
+        "name": "Unloaded climb to 250 ft within 0.2 nmi",
+        "power_factor": 0.9,
+        "state": "unloaded",
+        "time_min": 0.8
+      },
+      {
+        "distance_nmi": 1.0,
+        "id": "S08",
+        "kind": "cruise",
+        "min_lift_margin_fraction": -0.2,
+        "name": "Unloaded 1 nmi cruise",
+        "power_factor": 1.0,
+        "state": "unloaded"
+      },
+      {
+        "distance_nmi": 0.15,
+        "id": "S09",
+        "kind": "descent",
+        "min_lift_margin_fraction": 0.0,
+        "name": "Unloaded descent",
+        "power_factor": 0.55,
+        "state": "unloaded",
+        "time_min": 0.6
+      },
+      {
+        "distance_nmi": 0.0,
+        "id": "S10",
+        "kind": "landing",
+        "min_lift_margin_fraction": 0.0,
+        "name": "Final vertical landing and power cut",
+        "power_factor": 0.65,
+        "state": "unloaded",
+        "time_min": 0.4
+      }
+    ],
+    "unloaded_cruise_speed_kt": 55.0
+  },
+  "propulsion": {
+    "drivetrain_mass_allowance_lb": 5.0,
+    "hover_efficiency": 0.72,
+    "propulsor_count": 10,
+    "propulsor_diameter_in": 34.0,
+    "source_mass_allowance_lb": 10.0,
+    "speed_torque_placeholder": "direct shaft reduction TBD",
+    "static_thrust_per_prop_lbf": 29.0
+  },
+  "source_experiment_ids": [
+    "ARCH-0002",
+    "PROP-0001",
+    "AERO-0001",
+    "MSN-0003"
+  ],
+  "source_parameter_ids": [
+    "PARAM-MASS-002",
+    "PARAM-MASS-003",
+    "PARAM-MSN-001"
+  ],
+  "sweep": {
+    "span_ft": [
+      16.0,
+      18.0
+    ],
+    "wing_area_ft2": [
+      30.0,
+      34.0
+    ],
+    "wing_x_ft": [
+      0.5,
+      0.8
+    ]
+  },
+  "units": {
+    "length": "ft",
+    "mass": "lb",
+    "power": "kW",
+    "speed": "kt"
+  }
+}

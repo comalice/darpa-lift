@@ -4,12 +4,12 @@ Coarse architecture triage using the generic mission-profile harness, catalog-ba
 
 ## Triage Decisions
 
-| id | name | baseline_recommendation | retain_count | reject_count | triage_decision | next_action |
-| --- | --- | --- | --- | --- | --- | --- |
-| HAR-001 | compound_direct_shaft_reference | retain | 27 | 0 | advance | branch_specific_power_scaling |
-| HAR-002 | lift_plus_cruise_advanced_battery | reject | 0 | 57 | reject | stop_architecture_work |
-| HAR-003 | tiltrotor_deferred_reference | defer | 0 | 59 | reject | stop_architecture_work |
-| HAR-004 | bwb_coanda_jet_optimistic | defer | 4 | 20 | defer | resolve_branch_physics_before_selection |
+| id | name | evidence_ref | evidence_gate | baseline_recommendation | retain_count | reject_count | triage_decision | next_action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| HAR-001 | compound_direct_shaft_reference |  |  | retain | 27 | 0 | advance | branch_specific_power_scaling |
+| HAR-002 | lift_plus_cruise_advanced_battery |  |  | reject | 0 | 57 | reject | stop_architecture_work |
+| HAR-003 | tiltrotor_deferred_reference |  |  | defer | 0 | 59 | reject | stop_architecture_work |
+| HAR-004 | bwb_coanda_jet_optimistic | AERO-0005;AERO-0006 | fail | defer | 4 | 20 | reject | stop_architecture_work |
 
 ## Baseline Mission Results
 
@@ -32,8 +32,8 @@ Coarse architecture triage using the generic mission-profile harness, catalog-ba
 ## Decision Counts
 
 - Advance: 1
-- Defer: 1
-- Reject: 2
+- Defer: 0
+- Reject: 3
 
 ## Interpretation
 
@@ -41,10 +41,10 @@ Coarse architecture triage using the generic mission-profile harness, catalog-ba
 `defer` means the branch is not eliminated, but retained cases rely on optimistic or unresolved physics.
 `reject` means the branch does not fit current coarse needs at this granularity and should not receive branch-specific work now.
 
-At this point, direct-shaft compound advances. Advanced-battery lift-plus-cruise and the current tiltrotor reference are rejected for this triage round. BWB/Coanda Jet-A remains deferred because the retained points depend on optimistic source/lift assumptions and excluded duct/thermal penalties.
+At this point, direct-shaft compound advances. Advanced-battery lift-plus-cruise, the current tiltrotor reference, and BWB/Coanda Jet-A are rejected for this triage round. BWB/Coanda is rejected because AERO-0005 shows explicit slot/duct/plenum fluid-power losses collapse the assumed-power case, and AERO-0006 shows JetCat-backed source power does not rescue the branch under the mission-compatible low-speed lift gates.
 
 ## Follow-On Work
 
 - Start branch-specific power scaling with the advanced direct-shaft compound branch.
-- Keep BWB/Coanda behind an evidence gate for useful lift loading, source specific power, and duct/thermal mass.
+- Do not spend near-term branch-specific modeling effort on BWB/Coanda unless new evidence changes the attainable low-speed CL/C_mu, required slot jet kinetic power, source specific power, or flow-path losses.
 - Do not spend near-term branch-specific modeling effort on advanced-battery lift-plus-cruise or the current tiltrotor reference unless new catalog evidence changes the mass budget.

@@ -1,0 +1,7 @@
+"id","name","value","unit","kind","status"
+"PARAM-MASS-001","aircraft_weight_limit","55","lb","fixed","active"
+"PARAM-MASS-002","aircraft_competition_weight_objective","50","lb","decision","draft"
+"PARAM-PAY-002","stretch_payload_objective","200","lb","decision","draft"
+"PARAM-TRK-009","olympic_tracker_mass","2.44","lb","fixed","active"
+"PARAM-MSN-009","loaded_ascent_distance_limit","0.5","nmi","fixed","active"
+"PARAM-MSN-011","loaded_descent_distance_limit","0.5","nmi","fixed","active"

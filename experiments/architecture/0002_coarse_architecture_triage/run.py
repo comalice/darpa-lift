@@ -29,6 +29,7 @@ PARAMS = ROOT / "params_snapshot.csv"
 CASES = ROOT / "cases.csv"
 POWERTRAIN_CATALOG = ROOT / "powertrain_catalog.csv"
 SWEEP_AXES = ROOT / "sweep_axes.csv"
+EVIDENCE_GATES = ROOT / "evidence_gates.csv"
 BASELINE_RESULTS = ROOT / "baseline_results.csv"
 SWEEP_RESULTS = ROOT / "sweep_results.csv"
 SWEEP_SUMMARY = ROOT / "sweep_summary.csv"
@@ -137,7 +138,13 @@ def summarize_sweeps(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     return summary
 
 
-def triage_decision(baseline: dict[str, str], summary: dict[str, str]) -> tuple[str, str, str]:
+def triage_decision(
+    baseline: dict[str, str], summary: dict[str, str], evidence_gates: dict[str, dict[str, str]]
+) -> tuple[str, str, str]:
+    evidence_gate = evidence_gates.get(baseline["architecture_ref"])
+    if evidence_gate and evidence_gate["gate_decision"] == "fail":
+        return ("reject", evidence_gate["next_action"], evidence_gate["rationale"])
+
     retain_count = int(summary["retain_count"])
     reject_count = int(summary["reject_count"])
     sweep_points = int(summary["sweep_points"])
@@ -175,18 +182,23 @@ def triage_decision(baseline: dict[str, str], summary: dict[str, str]) -> tuple[
     )
 
 
-def decide_triage(baseline_rows: list[dict[str, str]], summary_rows: list[dict[str, str]]) -> list[dict[str, str]]:
+def decide_triage(
+    baseline_rows: list[dict[str, str]], summary_rows: list[dict[str, str]], evidence_gates: dict[str, dict[str, str]]
+) -> list[dict[str, str]]:
     summaries = {row["base_case_id"]: row for row in summary_rows}
     decisions = []
     for baseline in baseline_rows:
         summary = summaries[baseline["id"]]
-        decision, next_action, rationale = triage_decision(baseline, summary)
+        evidence_gate = evidence_gates.get(baseline["architecture_ref"], {})
+        decision, next_action, rationale = triage_decision(baseline, summary, evidence_gates)
         decisions.append(
             {
                 "id": baseline["id"],
                 "name": baseline["name"],
                 "architecture_ref": baseline["architecture_ref"],
                 "powertrain_model_id": baseline["powertrain_model_id"],
+                "evidence_ref": evidence_gate.get("evidence_ref", ""),
+                "evidence_gate": evidence_gate.get("gate_decision", ""),
                 "baseline_recommendation": baseline["recommendation"],
                 "baseline_non_powertrain_budget_lb": baseline["non_energy_mass_budget_lb"],
                 "baseline_risk_score": baseline["risk_score"],
@@ -228,6 +240,8 @@ def write_report(baseline_rows: list[dict[str, str]], summary_rows: list[dict[st
     decision_columns = [
         "id",
         "name",
+        "evidence_ref",
+        "evidence_gate",
         "baseline_recommendation",
         "retain_count",
         "reject_count",
@@ -266,12 +280,12 @@ def write_report(baseline_rows: list[dict[str, str]], summary_rows: list[dict[st
         "`defer` means the branch is not eliminated, but retained cases rely on optimistic or unresolved physics.",
         "`reject` means the branch does not fit current coarse needs at this granularity and should not receive branch-specific work now.",
         "",
-        "At this point, direct-shaft compound advances. Advanced-battery lift-plus-cruise and the current tiltrotor reference are rejected for this triage round. BWB/Coanda Jet-A remains deferred because the retained points depend on optimistic source/lift assumptions and excluded duct/thermal penalties.",
+        "At this point, direct-shaft compound advances. Advanced-battery lift-plus-cruise, the current tiltrotor reference, and BWB/Coanda Jet-A are rejected for this triage round. BWB/Coanda is rejected because AERO-0005 shows explicit slot/duct/plenum fluid-power losses collapse the assumed-power case, and AERO-0006 shows JetCat-backed source power does not rescue the branch under the mission-compatible low-speed lift gates.",
         "",
         "## Follow-On Work",
         "",
         "- Start branch-specific power scaling with the advanced direct-shaft compound branch.",
-        "- Keep BWB/Coanda behind an evidence gate for useful lift loading, source specific power, and duct/thermal mass.",
+        "- Do not spend near-term branch-specific modeling effort on BWB/Coanda unless new evidence changes the attainable low-speed CL/C_mu, required slot jet kinetic power, source specific power, or flow-path losses.",
         "- Do not spend near-term branch-specific modeling effort on advanced-battery lift-plus-cruise or the current tiltrotor reference unless new catalog evidence changes the mass budget.",
     ]
     REPORT.write_text("\n".join(content), encoding="utf-8")
@@ -281,10 +295,11 @@ def main() -> int:
     rules = mission_rules_from_params(PARAMS)
     cases = [mission_case_from_row(row) for row in read_rows(CASES)]
     mass_models = powertrain_mass_models_from_rows(read_rows(POWERTRAIN_CATALOG))
+    evidence_gates = {row["architecture_ref"]: row for row in read_rows(EVIDENCE_GATES)}
     baseline_rows = [evaluate_mission_case(case, rules, mass_models[case.powertrain_model_id]) for case in cases]
     sweep_rows = evaluate_sweeps(cases, rules, mass_models)
     summary_rows = summarize_sweeps(sweep_rows)
-    decisions = decide_triage(baseline_rows, summary_rows)
+    decisions = decide_triage(baseline_rows, summary_rows, evidence_gates)
     write_rows(BASELINE_RESULTS, baseline_rows)
     write_rows(SWEEP_RESULTS, sweep_rows)
     write_rows(SWEEP_SUMMARY, summary_rows)

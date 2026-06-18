@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Low-Fidelity Candidate Result",
+  "type": "object",
+  "required": ["candidate_id", "branch", "status"],
+  "properties": {
+    "candidate_id": {"type": "string"},
+    "branch": {"type": "string", "enum": ["blended", "bwb"]},
+    "status": {"type": "string", "enum": ["retain", "defer", "reject"]},
+    "reasons": {"type": "string"}
+  },
+  "additionalProperties": true
+}

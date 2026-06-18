@@ -6,4 +6,6 @@ Branches rejected here should not receive near-term branch-specific power-scalin
 
 Branches advanced here move to branch-specific power scaling.
 
-Deferred branches remain parked behind explicit evidence gates.
+Deferred branches remain parked behind explicit evidence gates. If an evidence gate fails, the branch is rejected for this triage round.
+
+`ARCH-BWB` is rejected by the combined `AERO-0005` and `AERO-0006` evidence gates.

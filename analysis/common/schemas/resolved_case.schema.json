@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Low-Fidelity Resolved Case",
+  "type": "object",
+  "required": ["case_id", "branch", "units", "mass", "mission"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "branch": {"type": "string", "enum": ["blended", "bwb"]},
+    "units": {"type": "object"},
+    "mass": {"type": "object"},
+    "mission": {"type": "object"},
+    "geometry": {"type": "object"},
+    "propulsion": {"type": "object"},
+    "aero": {"type": "object"},
+    "fluid": {"type": "object"},
+    "mechanical": {"type": "object"},
+    "source_parameter_ids": {"type": "array", "items": {"type": "string"}},
+    "source_experiment_ids": {"type": "array", "items": {"type": "string"}}
+  }
+}

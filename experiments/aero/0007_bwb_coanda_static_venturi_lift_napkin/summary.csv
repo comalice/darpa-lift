@@ -1,0 +1,2 @@
+turbine_id,scenario_count,direct_turbine_thrust_lb,minimum_gross_lb,stretch_gross_lb,max_combined_lift_lb,best_scenario_id,physically_interesting_count,wild_count,partial_count,fail_count
+JTC-P1000-PRO,5,247.3,162.44,252.44,1154.6,NAP-005,2,1,0,2

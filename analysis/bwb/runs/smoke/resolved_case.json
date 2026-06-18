@@ -1,0 +1,238 @@
+{
+  "aero": {
+    "cd0": 0.075,
+    "center_of_lift_fraction": 0.48,
+    "duct_drag_cd": 0.025,
+    "flap_delta_cl_proxy": 0.35,
+    "induced_k": 0.08,
+    "projected_area_factor": 0.88,
+    "propulsive_efficiency": 0.52
+  },
+  "branch": "bwb",
+  "case_id": "bwb_coanda_baseline",
+  "description": "Dummy BWB/Coanda static-lift baseline with bounded duct, plenum, slot, and entrainment assumptions.",
+  "fluid": {
+    "fallback_source_power_kw": 95.0,
+    "flap_lift_lbf_per_ft2": 12.0,
+    "max_slot_mach": 0.45,
+    "reference_flap_deflection_deg": 35.0,
+    "retain_entrainment_ratio_limit": 10.0,
+    "source_total_pressure_pa": 18000.0,
+    "thermal_keepout_volume_ft3": 4.0,
+    "thermal_warning_temp_f": 950.0
+  },
+  "geometry": {
+    "max_duct_area_ft2": 1.4,
+    "max_plenum_fraction": 0.18,
+    "max_thermal_keepout_fraction": 0.12,
+    "max_thickness_ft": 1.2
+  },
+  "mass": {
+    "aircraft_weight_hard_limit_lb": 55.0,
+    "aircraft_weight_target_lb": 50.0,
+    "cg_envelope_x_ft": [
+      2.0,
+      4.4
+    ],
+    "components": [
+      {
+        "mass_lb": 16.0,
+        "name": "bwb_structure",
+        "x_ft": 3.2
+      },
+      {
+        "mass_lb": 10.0,
+        "name": "source",
+        "x_ft": 2.2
+      },
+      {
+        "mass_lb": 4.0,
+        "name": "duct_plenum",
+        "x_ft": 3.4
+      },
+      {
+        "mass_lb": 3.0,
+        "name": "thermal_protection",
+        "x_ft": 3.1
+      },
+      {
+        "mass_lb": 2.0,
+        "name": "avionics",
+        "x_ft": 3.0
+      },
+      {
+        "mass_lb": 2.0,
+        "name": "landing_gear",
+        "x_ft": 3.6
+      },
+      {
+        "mass_lb": 3.0,
+        "name": "payload_interface",
+        "x_ft": 3.0
+      }
+    ],
+    "fuel": {
+      "mass_lb": 8.0,
+      "name": "fuel",
+      "x_ft": 2.6
+    },
+    "payload": {
+      "mass_lb": 200.0,
+      "name": "payload",
+      "x_ft": 3.0
+    },
+    "tracker": {
+      "mass_lb": 1.0,
+      "name": "tracker",
+      "x_ft": 3.1
+    }
+  },
+  "mechanical": {
+    "max_flap_deflection_deg": 40.0,
+    "min_static_lift_margin_fraction": 0.05,
+    "min_structure_corridor_width_ft": 0.55,
+    "pitch_moment_limit_lbf_ft": 450.0
+  },
+  "mission": {
+    "fuel_energy_kwh_per_lb": 5.0,
+    "loaded_cruise_speed_kt": 48.0,
+    "mission_time_limit_min": 30.0,
+    "mission_time_objective_min": 25.0,
+    "reserve_fraction": 0.2,
+    "segments": [
+      {
+        "distance_nmi": 0.0,
+        "id": "S01",
+        "kind": "vtol",
+        "min_lift_margin_fraction": 0.05,
+        "name": "Loaded near-static takeoff",
+        "power_factor": 1.0,
+        "state": "loaded",
+        "time_min": 0.7
+      },
+      {
+        "distance_nmi": 0.48,
+        "id": "S02",
+        "kind": "climb",
+        "min_lift_margin_fraction": 0.03,
+        "name": "Loaded climb to 250 ft within 0.5 nmi",
+        "power_factor": 1.0,
+        "state": "loaded",
+        "time_min": 1.7
+      },
+      {
+        "distance_nmi": 4.0,
+        "id": "S03",
+        "kind": "cruise",
+        "min_lift_margin_fraction": -0.25,
+        "name": "Loaded 4 nmi cruise",
+        "power_factor": 1.0,
+        "state": "loaded"
+      },
+      {
+        "distance_nmi": 0.4,
+        "id": "S04",
+        "kind": "descent",
+        "min_lift_margin_fraction": 0.0,
+        "name": "Loaded descent after announcement",
+        "power_factor": 0.7,
+        "state": "loaded",
+        "time_min": 1.3
+      },
+      {
+        "distance_nmi": 0.0,
+        "id": "S05",
+        "kind": "deposit",
+        "min_lift_margin_fraction": 0.0,
+        "name": "Payload ground contact and release",
+        "power_factor": 0.85,
+        "state": "loaded",
+        "time_min": 0.9
+      },
+      {
+        "distance_nmi": 0.0,
+        "id": "S06",
+        "kind": "vtol",
+        "min_lift_margin_fraction": 0.05,
+        "name": "Unloaded near-static takeoff with tracker",
+        "power_factor": 0.75,
+        "state": "unloaded",
+        "time_min": 0.5
+      },
+      {
+        "distance_nmi": 0.18,
+        "id": "S07",
+        "kind": "climb",
+        "min_lift_margin_fraction": 0.03,
+        "name": "Unloaded climb to 250 ft within 0.2 nmi",
+        "power_factor": 0.8,
+        "state": "unloaded",
+        "time_min": 0.8
+      },
+      {
+        "distance_nmi": 1.0,
+        "id": "S08",
+        "kind": "cruise",
+        "min_lift_margin_fraction": -0.25,
+        "name": "Unloaded 1 nmi cruise",
+        "power_factor": 0.8,
+        "state": "unloaded"
+      },
+      {
+        "distance_nmi": 0.15,
+        "id": "S09",
+        "kind": "descent",
+        "min_lift_margin_fraction": 0.0,
+        "name": "Unloaded descent",
+        "power_factor": 0.45,
+        "state": "unloaded",
+        "time_min": 0.6
+      },
+      {
+        "distance_nmi": 0.0,
+        "id": "S10",
+        "kind": "landing",
+        "min_lift_margin_fraction": 0.0,
+        "name": "Final vertical landing and power cut",
+        "power_factor": 0.55,
+        "state": "unloaded",
+        "time_min": 0.5
+      }
+    ],
+    "unloaded_cruise_speed_kt": 55.0
+  },
+  "source_experiment_ids": [
+    "AERO-0005",
+    "AERO-0006",
+    "AERO-0007"
+  ],
+  "source_parameter_ids": [
+    "PARAM-MASS-002",
+    "PARAM-MASS-003",
+    "PARAM-MSN-001"
+  ],
+  "sweep": {
+    "duct_loss_coeff": [
+      1.4,
+      2.0
+    ],
+    "entrainment_ratio": [
+      12.0,
+      16.0
+    ],
+    "reference_area_ft2": [
+      32.0,
+      36.0
+    ],
+    "slot_height_ft": [
+      0.1,
+      0.14
+    ]
+  },
+  "units": {
+    "length": "ft",
+    "mass": "lb",
+    "power": "kW",
+    "speed": "kt"
+  }
+}

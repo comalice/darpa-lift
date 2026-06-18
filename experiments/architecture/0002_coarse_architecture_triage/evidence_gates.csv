@@ -1,0 +1,2 @@
+"architecture_ref","evidence_ref","gate_decision","next_action","rationale"
+"ARCH-BWB","AERO-0005;AERO-0006","fail","stop_architecture_work","AERO-0005 shows explicit slot/duct/plenum fluid-power losses collapse the assumed-power case; AERO-0006 shows JetCat-backed source power does not rescue BWB/Coanda because mission-compatible low-speed lift requires implausible CL and C_mu."

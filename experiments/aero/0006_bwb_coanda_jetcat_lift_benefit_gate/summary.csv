@@ -1,0 +1,2 @@
+candidate_id,scenario_turbine_points,pass_count,defer_count,fail_count,best_id,best_turbine_model,best_scenario_id,best_loaded_c_mu,best_loaded_cl_required,best_non_powertrain_mass_budget_lb,gate_decision
+BWB-JTC-001,35,0,0,35,BWB-JTC-001-BEN-005-JTC-P190-PRO-S,P190-PRO-S,BEN-005,0.07,4.14,37.33,fail

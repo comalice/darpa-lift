@@ -1,0 +1,6 @@
+"id","name","wetted_flap_area_ft2","entrainment_ratio","venturi_suction_cp","venturi_throat_area_fraction","slot_span_ft","slot_turning_efficiency","nozzle_to_slot_efficiency","notes"
+"NAP-001","direct_reference_no_entrainment","15","0.0","0.00","0.05","10","0.95","0.95","Reference case: almost direct exhaust redirection through a narrow slot; reports direct turbine thrust separately."
+"NAP-002","mild_entrainment_small_flap","20","1.0","0.20","0.06","10","0.75","0.80","Mild ejector/venturi entrainment with small wetted flap area."
+"NAP-003","moderate_entrainment_mid_flap","30","4.0","0.30","0.08","10","0.80","0.75","Moderate entrainment intended to reduce slot velocity below transonic levels."
+"NAP-004","aggressive_entrainment_large_flap","40","6.0","0.45","0.08","12","0.85","0.70","Aggressive but still finite entrainment and suction over a larger BWB/flap surface."
+"NAP-005","wild_entrainment_large_bwb","60","8.0","0.65","0.06","14","0.90","0.65","Wild optimistic case for bounding: large wetted surface, strong suction, and high entrainment."
