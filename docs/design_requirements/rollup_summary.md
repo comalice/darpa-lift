@@ -63,3 +63,43 @@ Generated from `docs/competition_requirements.csv` and `docs/design_requirements
 | calibration-record-review | 1 |
 | drop-test | 1 |
 | training-record | 1 |
+
+## Design Parameters
+
+- Parameters: 46
+- Parameters with `TBD` values: 2
+- Optimized parameters: 8
+- Duplicate parameter IDs: 0
+- Missing parameter source references: 0
+- Missing parameter derived references: 0
+
+### Parameter Kinds
+
+| kind | count |
+| --- | --- |
+| decision | 8 |
+| derived | 2 |
+| fixed | 36 |
+
+### Parameter Status Counts
+
+| status | count |
+| --- | --- |
+| active | 37 |
+| draft | 9 |
+
+### Parameter Owners
+
+| owner | count |
+| --- | --- |
+| mission | 13 |
+| integration | 11 |
+| payload | 6 |
+| controls | 6 |
+| mass | 3 |
+| operations | 2 |
+| avionics | 1 |
+| systems | 1 |
+| aero | 1 |
+| safety | 1 |
+| verification | 1 |

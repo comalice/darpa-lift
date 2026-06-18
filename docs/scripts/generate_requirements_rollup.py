@@ -27,6 +27,27 @@ SOURCE_FIELDS = {
     "notes",
 }
 
+PARAMETER_FIELDS = {
+    "id",
+    "name",
+    "description",
+    "value",
+    "unit",
+    "kind",
+    "type",
+    "lower_bound",
+    "upper_bound",
+    "optimize",
+    "objective_direction",
+    "optimizer_group",
+    "source_requirement_ids",
+    "derived_requirement_ids",
+    "owner",
+    "status",
+    "rationale",
+    "notes",
+}
+
 
 @dataclass(frozen=True)
 class ClassSummary:
@@ -132,6 +153,10 @@ def write_markdown(
     verification_counts: Counter[str],
     all_duplicate_ids: list[str],
     missing_parent_refs: list[str],
+    parameter_rows: list[dict[str, str]],
+    duplicate_parameter_ids: list[str],
+    missing_parameter_source_refs: list[str],
+    missing_parameter_derived_refs: list[str],
 ) -> None:
     total = sum(summary.requirements for summary in summaries)
     tbd_objectives = sum(summary.tbd_objectives for summary in summaries)
@@ -153,6 +178,14 @@ def write_markdown(
     ]
     status_rows = [[status or "blank", str(count)] for status, count in sorted(status_counts.items())]
     verification_rows = [[method, str(count)] for method, count in verification_counts.most_common()]
+    parameter_kind_counts = Counter(row.get("kind", "").strip().lower() for row in parameter_rows)
+    parameter_status_counts = Counter(row.get("status", "").strip().lower() for row in parameter_rows)
+    parameter_owner_counts = Counter(row.get("owner", "").strip().lower() for row in parameter_rows)
+    parameter_tbd_values = sum(1 for row in parameter_rows if row.get("value", "").strip().upper() == "TBD")
+    parameter_optimized = sum(1 for row in parameter_rows if row.get("optimize", "").strip().lower() == "true")
+    parameter_kind_rows = [[kind or "blank", str(count)] for kind, count in sorted(parameter_kind_counts.items())]
+    parameter_status_rows = [[status or "blank", str(count)] for status, count in sorted(parameter_status_counts.items())]
+    parameter_owner_rows = [[owner or "blank", str(count)] for owner, count in parameter_owner_counts.most_common()]
 
     content = [
         "# Requirements Rollup",
@@ -184,20 +217,70 @@ def write_markdown(
         "",
         markdown_table(["method", "count"], verification_rows),
         "",
+        "## Design Parameters",
+        "",
+        f"- Parameters: {len(parameter_rows)}",
+        f"- Parameters with `TBD` values: {parameter_tbd_values}",
+        f"- Optimized parameters: {parameter_optimized}",
+        f"- Duplicate parameter IDs: {len(duplicate_parameter_ids)}",
+        f"- Missing parameter source references: {len(missing_parameter_source_refs)}",
+        f"- Missing parameter derived references: {len(missing_parameter_derived_refs)}",
+        "",
+        "### Parameter Kinds",
+        "",
+        markdown_table(["kind", "count"], parameter_kind_rows),
+        "",
+        "### Parameter Status Counts",
+        "",
+        markdown_table(["status", "count"], parameter_status_rows),
+        "",
+        "### Parameter Owners",
+        "",
+        markdown_table(["owner", "count"], parameter_owner_rows),
+        "",
     ]
 
     if all_duplicate_ids:
         content.extend(["## Duplicate Derived IDs", "", "- " + "\n- ".join(all_duplicate_ids), ""])
     if missing_parent_refs:
         content.extend(["## Missing Parent References", "", "- " + "\n- ".join(missing_parent_refs), ""])
+    if duplicate_parameter_ids:
+        content.extend(["## Duplicate Parameter IDs", "", "- " + "\n- ".join(duplicate_parameter_ids), ""])
+    if missing_parameter_source_refs:
+        content.extend(["## Missing Parameter Source References", "", "- " + "\n- ".join(missing_parameter_source_refs), ""])
+    if missing_parameter_derived_refs:
+        content.extend(["## Missing Parameter Derived References", "", "- " + "\n- ".join(missing_parameter_derived_refs), ""])
 
     path.write_text("\n".join(content), encoding="utf-8")
+
+
+def validate_parameters(
+    parameter_rows: list[dict[str, str]],
+    competition_ids: set[str],
+    derived_ids: set[str],
+) -> tuple[list[str], list[str], list[str]]:
+    parameter_ids = [row.get("id", "") for row in parameter_rows]
+    duplicate_parameter_ids = duplicate_values(parameter_ids)
+    missing_source_refs: list[str] = []
+    missing_derived_refs: list[str] = []
+
+    for row in parameter_rows:
+        parameter_id = row.get("id", "")
+        for source_id in split_semicolon(row.get("source_requirement_ids", "")):
+            if source_id not in competition_ids:
+                missing_source_refs.append(f"{parameter_id}->{source_id}")
+        for derived_id in split_semicolon(row.get("derived_requirement_ids", "")):
+            if derived_id not in derived_ids:
+                missing_derived_refs.append(f"{parameter_id}->{derived_id}")
+
+    return duplicate_parameter_ids, missing_source_refs, missing_derived_refs
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--competition", type=Path, default=Path("docs/competition_requirements.csv"))
     parser.add_argument("--design-dir", type=Path, default=Path("docs/design_requirements"))
+    parser.add_argument("--parameters", type=Path, default=Path("docs/design_parameters.csv"))
     parser.add_argument("--csv-out", type=Path, default=Path("docs/design_requirements/rollup_summary.csv"))
     parser.add_argument("--md-out", type=Path, default=Path("docs/design_requirements/rollup_summary.md"))
     args = parser.parse_args()
@@ -229,6 +312,16 @@ def main() -> int:
             verification_counts.update(split_semicolon(row.get("verification_method", "")))
 
     all_duplicate_ids = duplicate_values(all_ids)
+    parameter_rows = read_csv(args.parameters)
+    if parameter_rows:
+        missing_parameter_fields = PARAMETER_FIELDS - set(parameter_rows[0].keys())
+        if missing_parameter_fields:
+            raise SystemExit(f"{args.parameters} is missing fields: {sorted(missing_parameter_fields)}")
+    duplicate_parameter_ids, missing_parameter_source_refs, missing_parameter_derived_refs = validate_parameters(
+        parameter_rows,
+        competition_ids=competition_ids,
+        derived_ids=set(all_ids),
+    )
     args.csv_out.parent.mkdir(parents=True, exist_ok=True)
     write_csv(args.csv_out, summaries)
     write_markdown(
@@ -239,9 +332,13 @@ def main() -> int:
         verification_counts=verification_counts,
         all_duplicate_ids=all_duplicate_ids,
         missing_parent_refs=all_missing_refs,
+        parameter_rows=parameter_rows,
+        duplicate_parameter_ids=duplicate_parameter_ids,
+        missing_parameter_source_refs=missing_parameter_source_refs,
+        missing_parameter_derived_refs=missing_parameter_derived_refs,
     )
 
-    if all_duplicate_ids or all_missing_refs:
+    if all_duplicate_ids or all_missing_refs or duplicate_parameter_ids or missing_parameter_source_refs or missing_parameter_derived_refs:
         return 1
     return 0
 
