@@ -1,0 +1,9 @@
+file,requirements,unique_ids,duplicate_ids,missing_parent_refs,draft,active,needs_review,other_status,tbd_thresholds,tbd_objectives,categories,subsystems
+course_and_geofence.csv,25,25,,,25,0,0,0,0,6,Course And Geofence:25,Navigation:7; Operations:3; Recovery:3; Pilot Interface:2; Safety:2; Simulation:2; Flight Termination:1; Controls:1
+mass_and_scoring.csv,20,20,,,20,0,0,0,0,8,Mass And Scoring:20,System:4; Payload Interface:2; Payload:2; Tracker:2; Scoring:2; Operations:2; Verification:2; Energy:2
+mission_performance.csv,25,25,,,25,0,0,0,0,12,Mission Performance:25,System:3; Operations:3; Sizing:3; Environment:3; Energy:2; Climb:2; Descent:2; Landing:2
+payload_interface.csv,25,25,,,25,0,0,0,0,11,Payload Interface:25,Payload:7; Release:4; Attachment:3; Ground Operations:3; Verification:3; Airframe:1; Mass:1; Landing Gear Integration:1
+regulatory_and_operations.csv,30,30,,,30,0,0,0,0,1,Regulatory And Operations:30,Flight Operations:4; Scheduling:4; Regulatory:3; Flight Crew:3; Ground Operations:3; Remote ID:2; Recordkeeping:2; Deliverables:2
+safety_and_flight_termination.csv,30,30,,,30,0,0,0,0,1,Safety And Flight Termination:30,Flight Termination:5; Preflight:5; Controls:2; Geofence Response:2; Operations:2; Weather:2; Verification:2; Safety:1
+tracker_integration.csv,25,25,,,25,0,0,0,0,2,Tracker Integration:25,Antennas:7; Mechanical:4; Mass:3; Verification:3; Cable Routing:2; System:1; Architecture:1; Configuration:1
+verification_and_test.csv,30,30,,,30,0,0,0,0,0,Verification And Test:30,Verification Management:3; Tracker Test:2; Mass Properties:1; Scoring:1; Mission Test:1; Flight Test:1; Simulation:1; Emergency Procedures:1
