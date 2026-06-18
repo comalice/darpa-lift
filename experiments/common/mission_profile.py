@@ -37,6 +37,7 @@ class MissionCase:
     name: str
     architecture_ref: str
     powertrain_ref: str
+    powertrain_model_id: str
     aero_ref: str
     aircraft_weight_lb: float
     payload_lb: float
@@ -62,11 +63,23 @@ class MissionCase:
     landing_shutdown_time_min: float
     landing_shutdown_power_kw: float
     reserve_fraction: float
-    usable_specific_energy_wh_per_kg: float
-    fixed_powertrain_mass_lb: float
     payload_deposit_risk: str
     transition_risk: str
     energy_risk: str
+    notes: str
+
+
+@dataclass(frozen=True)
+class PowertrainMassModel:
+    id: str
+    name: str
+    carrier: str
+    usable_specific_energy_wh_per_kg: float
+    source_specific_power_kw_per_kg: float
+    fixed_source_mass_lb: float
+    fixed_distribution_mass_lb: float
+    distribution_mass_lb_per_kw: float
+    thermal_or_duct_mass_lb_per_kw: float
     notes: str
 
 
@@ -109,6 +122,7 @@ def mission_case_from_row(row: dict[str, str]) -> MissionCase:
         name=row["name"],
         architecture_ref=row["architecture_ref"],
         powertrain_ref=row["powertrain_ref"],
+        powertrain_model_id=row["powertrain_model_id"],
         aero_ref=row["aero_ref"],
         aircraft_weight_lb=float(row["aircraft_weight_lb"]),
         payload_lb=float(row["payload_lb"]),
@@ -134,13 +148,30 @@ def mission_case_from_row(row: dict[str, str]) -> MissionCase:
         landing_shutdown_time_min=float(row["landing_shutdown_time_min"]),
         landing_shutdown_power_kw=float(row["landing_shutdown_power_kw"]),
         reserve_fraction=float(row["reserve_fraction"]),
-        usable_specific_energy_wh_per_kg=float(row["usable_specific_energy_wh_per_kg"]),
-        fixed_powertrain_mass_lb=float(row["fixed_powertrain_mass_lb"]),
         payload_deposit_risk=row["payload_deposit_risk"],
         transition_risk=row["transition_risk"],
         energy_risk=row["energy_risk"],
         notes=row["notes"],
     )
+
+
+def powertrain_mass_model_from_row(row: dict[str, str]) -> PowertrainMassModel:
+    return PowertrainMassModel(
+        id=row["id"],
+        name=row["name"],
+        carrier=row["carrier"],
+        usable_specific_energy_wh_per_kg=float(row["usable_specific_energy_wh_per_kg"]),
+        source_specific_power_kw_per_kg=float(row["source_specific_power_kw_per_kg"]),
+        fixed_source_mass_lb=float(row["fixed_source_mass_lb"]),
+        fixed_distribution_mass_lb=float(row["fixed_distribution_mass_lb"]),
+        distribution_mass_lb_per_kw=float(row["distribution_mass_lb_per_kw"]),
+        thermal_or_duct_mass_lb_per_kw=float(row["thermal_or_duct_mass_lb_per_kw"]),
+        notes=row["notes"],
+    )
+
+
+def powertrain_mass_models_from_rows(rows: list[dict[str, str]]) -> dict[str, PowertrainMassModel]:
+    return {model.id: model for model in [powertrain_mass_model_from_row(row) for row in rows]}
 
 
 def segment_energy_kwh(power_kw: float, time_min: float) -> float:
@@ -161,7 +192,7 @@ def recommendation(qualifies: bool, time_margin_min: float, score: float, risk: 
     return "retain"
 
 
-def evaluate_mission_case(case: MissionCase, rules: MissionRules) -> dict[str, str]:
+def evaluate_mission_case(case: MissionCase, rules: MissionRules, mass_model: PowertrainMassModel) -> dict[str, str]:
     loaded_cruise_time_min = rules.loaded_segment_distance_nmi / case.loaded_cruise_speed_kt * 60.0
     unloaded_cruise_time_min = rules.unloaded_segment_distance_nmi / case.unloaded_cruise_speed_kt * 60.0
     total_time_min = sum(
@@ -189,8 +220,32 @@ def evaluate_mission_case(case: MissionCase, rules: MissionRules) -> dict[str, s
     mission_energy_kwh = sum(segment_energies.values())
     reserve_energy_kwh = mission_energy_kwh * case.reserve_fraction
     total_required_energy_kwh = mission_energy_kwh + reserve_energy_kwh
-    energy_carrier_mass_lb = total_required_energy_kwh * 1000.0 / case.usable_specific_energy_wh_per_kg * KG_TO_LB
-    total_powertrain_mass_lb = energy_carrier_mass_lb + case.fixed_powertrain_mass_lb
+    peak_power_kw = max(
+        [
+            case.loaded_ascent_power_kw,
+            case.loaded_cruise_power_kw,
+            case.loaded_descent_power_kw,
+            case.payload_deposit_power_kw,
+            case.unloaded_ascent_power_kw,
+            case.unloaded_cruise_power_kw,
+            case.unloaded_descent_power_kw,
+            case.landing_shutdown_power_kw,
+        ]
+    )
+    energy_carrier_mass_lb = total_required_energy_kwh * 1000.0 / mass_model.usable_specific_energy_wh_per_kg * KG_TO_LB
+    source_mass_lb = mass_model.fixed_source_mass_lb
+    if mass_model.source_specific_power_kw_per_kg > 0:
+        source_mass_lb += peak_power_kw / mass_model.source_specific_power_kw_per_kg * KG_TO_LB
+    distribution_mass_lb = mass_model.fixed_distribution_mass_lb + peak_power_kw * mass_model.distribution_mass_lb_per_kw
+    thermal_or_duct_mass_lb = peak_power_kw * mass_model.thermal_or_duct_mass_lb_per_kw
+    total_powertrain_mass_lb = sum(
+        [
+            energy_carrier_mass_lb,
+            source_mass_lb,
+            distribution_mass_lb,
+            thermal_or_duct_mass_lb,
+        ]
+    )
     non_energy_mass_budget_lb = case.aircraft_weight_lb - total_powertrain_mass_lb
     scoring_payload_lb = case.payload_lb + case.tracker_lb
     score = scoring_payload_lb / case.aircraft_weight_lb
@@ -225,6 +280,9 @@ def evaluate_mission_case(case: MissionCase, rules: MissionRules) -> dict[str, s
         "name": case.name,
         "architecture_ref": case.architecture_ref,
         "powertrain_ref": case.powertrain_ref,
+        "powertrain_model_id": case.powertrain_model_id,
+        "powertrain_model": mass_model.name,
+        "carrier": mass_model.carrier,
         "aero_ref": case.aero_ref,
         "aircraft_weight_lb": f"{case.aircraft_weight_lb:.1f}",
         "payload_lb": f"{case.payload_lb:.1f}",
@@ -248,9 +306,12 @@ def evaluate_mission_case(case: MissionCase, rules: MissionRules) -> dict[str, s
         "mission_energy_kwh": f"{mission_energy_kwh:.3f}",
         "reserve_energy_kwh": f"{reserve_energy_kwh:.3f}",
         "total_required_energy_kwh": f"{total_required_energy_kwh:.3f}",
-        "usable_specific_energy_wh_per_kg": f"{case.usable_specific_energy_wh_per_kg:.0f}",
+        "peak_power_kw": f"{peak_power_kw:.1f}",
+        "usable_specific_energy_wh_per_kg": f"{mass_model.usable_specific_energy_wh_per_kg:.0f}",
         "energy_carrier_mass_lb": f"{energy_carrier_mass_lb:.2f}",
-        "fixed_powertrain_mass_lb": f"{case.fixed_powertrain_mass_lb:.2f}",
+        "source_mass_lb": f"{source_mass_lb:.2f}",
+        "distribution_mass_lb": f"{distribution_mass_lb:.2f}",
+        "thermal_or_duct_mass_lb": f"{thermal_or_duct_mass_lb:.2f}",
         "total_powertrain_mass_lb": f"{total_powertrain_mass_lb:.2f}",
         "energy_mass_lb": f"{total_powertrain_mass_lb:.2f}",
         "non_energy_mass_budget_lb": f"{non_energy_mass_budget_lb:.2f}",
